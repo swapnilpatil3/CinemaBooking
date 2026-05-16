@@ -297,5 +297,3 @@ For contributing to this project, please follow Angular style guide and maintain
 
 ---
 
-**Built with ❤️ using Angular 17**
-
