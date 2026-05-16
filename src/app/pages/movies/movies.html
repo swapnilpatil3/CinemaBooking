@@ -1,0 +1,43 @@
+<div class="container mt-5">
+
+  <h1 class="text-center mb-5">
+    Movies List
+  </h1>
+
+  <div class="row">
+
+    <div
+      class="col-md-4 mb-4"
+      *ngFor="let movie of movies">
+
+      <div class="card shadow p-3">
+
+        <h2 class="text-primary">
+          {{ movie.title }}
+        </h2>
+
+        <p>
+          <b>Genre:</b>
+          {{ movie.genre }}
+        </p>
+
+        <p>
+          <b>Duration:</b>
+          {{ movie.duration }} mins
+        </p>
+
+        <button
+          class="btn btn-primary w-100"
+          [routerLink]="['/seats', movie.title]">
+
+          Book Seats
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

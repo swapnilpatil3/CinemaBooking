@@ -1,0 +1,43 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4>Select Seats</h4>
+      <div class="btn-group">
+        <button type="button" class="btn" [class.btn-primary]="activeShowtimeId===1" [class.btn-outline-primary]="activeShowtimeId!==1" (click)="changeShowtime(1)">Today 18:00</button>
+        <button type="button" class="btn" [class.btn-primary]="activeShowtimeId===2" [class.btn-outline-primary]="activeShowtimeId!==2" (click)="changeShowtime(2)">Today 21:00</button>
+        <button type="button" class="btn" [class.btn-primary]="activeShowtimeId===3" [class.btn-outline-primary]="activeShowtimeId!==3" (click)="changeShowtime(3)">Tomorrow 16:00</button>
+      </div>
+    </div>
+
+    <div class="seat-grid mb-4">
+      <ng-container *ngFor="let row of seatRows">
+        <div class="seat-row">
+          <div class="row-label">{{ row }}</div>
+          <div class="seats-in-row">
+            <button type="button" class="btn seat-btn"
+                    *ngFor="let seat of seats.filter(x => x.row === row)"
+                    [ngClass]="{
+                      'seat-available': !seat.sold && !seat.selected,
+                      'seat-selected': seat.selected,
+                      'seat-sold': seat.sold
+                    }"
+                    [disabled]="seat.sold"
+                    (click)="toggleSeat(seat)">
+              {{ seat.number }}
+            </button>
+          </div>
+          <div class="row-label">{{ row }}</div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="card summary-card p-3">
+      <h5>Checkout</h5>
+      <p><strong>Selected Seats:</strong> {{ selectedSeats.length }}</p>
+      <p *ngIf="selectedSeats.length"><strong>Seats:</strong> {{ selectedSeats.map(s => s.id).join(', ') }}</p>
+      <p><strong>Total:</strong> ₹{{ totalAmount }}</p>
+      <button class="btn btn-success w-100 mb-2" (click)="confirmBooking()" [disabled]="selectedSeats.length===0">Confirm Booking</button>
+      <button class="btn btn-outline-secondary w-100" (click)="clearSelection()">Clear Selection</button>
+    </div>
+  </div>
+</div>

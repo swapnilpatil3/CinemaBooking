@@ -1,0 +1,42 @@
+<div class="movies-container">
+  <div class="movies-header">
+    <h1>Now Showing</h1>
+    <p class="subtitle">Select a movie to book tickets</p>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="error" role="alert">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-danger" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && movies.length === 0" class="alert alert-info">
+    No movies available at the moment.
+  </div>
+
+  <div class="movies-grid" *ngIf="!loading && movies.length > 0">
+    <div class="movie-card" *ngFor="let movie of movies" (click)="selectMovie(movie.id)">
+      <div class="movie-poster">
+        <img [src]="movie.posterUrl" [alt]="movie.title" loading="lazy" />
+        <div class="overlay">
+          <button class="btn btn-danger">Book Now</button>
+        </div>
+      </div>
+      <div class="movie-details">
+        <h5 class="movie-title">{{ movie.title }}</h5>
+        <p class="movie-genre">{{ movie.genre }}</p>
+        <div class="movie-info">
+          <span class="badge bg-dark">{{ movie.language }}</span>
+          <span class="badge bg-dark">{{ movie.duration }}</span>
+        </div>
+        <div class="movie-rating">
+          <span class="rating">⭐ {{ movie.rating }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

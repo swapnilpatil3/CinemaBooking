@@ -1,0 +1,280 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <button class="btn btn-outline-light" (click)="goToHome()">← Back to Movies</button>
+  </div>
+
+  <div class="admin-tabs">
+    <button
+      class="tab-button"
+      [class.active]="activeTab === 'movies'"
+      (click)="switchTab('movies')"
+    >
+      Add Movie
+    </button>
+    <button
+      class="tab-button"
+      [class.active]="activeTab === 'showtimes'"
+      (click)="switchTab('showtimes')"
+    >
+      Add Showtime
+    </button>
+    <button
+      class="tab-button"
+      [class.active]="activeTab === 'bookings'"
+      (click)="switchTab('bookings')"
+    >
+      View Bookings
+    </button>
+  </div>
+
+  <div class="admin-content">
+    <!-- Add Movie Tab -->
+    <div *ngIf="activeTab === 'movies'" class="tab-content">
+      <h3>Add New Movie</h3>
+
+      <div class="alert alert-success" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="movieForm" (ngSubmit)="addMovie()">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Movie Title *</label>
+            <input
+              type="text"
+              id="title"
+              class="form-control"
+              formControlName="title"
+              [ngClass]="{ 'is-invalid': formSubmitted && mf['title'].errors }"
+              placeholder="Enter movie title"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && mf['title'].errors">
+              Title is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="genre">Genre *</label>
+            <input
+              type="text"
+              id="genre"
+              class="form-control"
+              formControlName="genre"
+              [ngClass]="{ 'is-invalid': formSubmitted && mf['genre'].errors }"
+              placeholder="e.g., Action, Drama"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && mf['genre'].errors">
+              Genre is required
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="duration">Duration *</label>
+            <input
+              type="text"
+              id="duration"
+              class="form-control"
+              formControlName="duration"
+              [ngClass]="{ 'is-invalid': formSubmitted && mf['duration'].errors }"
+              placeholder="e.g., 2h 30m"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && mf['duration'].errors">
+              Duration is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rating">Rating (0-10) *</label>
+            <input
+              type="number"
+              id="rating"
+              class="form-control"
+              formControlName="rating"
+              [ngClass]="{ 'is-invalid': formSubmitted && mf['rating'].errors }"
+              min="0"
+              max="10"
+              step="0.1"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && mf['rating'].errors">
+              Valid rating required
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="language">Language *</label>
+            <input
+              type="text"
+              id="language"
+              class="form-control"
+              formControlName="language"
+              [ngClass]="{ 'is-invalid': formSubmitted && mf['language'].errors }"
+              placeholder="e.g., English, Hindi"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && mf['language'].errors">
+              Language is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="posterUrl">Poster URL *</label>
+            <input
+              type="url"
+              id="posterUrl"
+              class="form-control"
+              formControlName="posterUrl"
+              [ngClass]="{ 'is-invalid': formSubmitted && mf['posterUrl'].errors }"
+              placeholder="https://example.com/poster.jpg"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && mf['posterUrl'].errors">
+              Valid URL required
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            class="form-control"
+            formControlName="description"
+            placeholder="Movie description (optional)"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          {{ loading ? 'Adding Movie...' : 'Add Movie' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- Add Showtime Tab -->
+    <div *ngIf="activeTab === 'showtimes'" class="tab-content">
+      <h3>Add New Showtime</h3>
+
+      <div class="alert alert-success" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <div class="alert alert-danger" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="showtimeForm" (ngSubmit)="addShowtime()">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="movieId">Movie *</label>
+            <select
+              id="movieId"
+              class="form-control"
+              formControlName="movieId"
+              [ngClass]="{ 'is-invalid': formSubmitted && sf['movieId'].errors }"
+            >
+              <option value="">Select a movie</option>
+              <option *ngFor="let movie of movies" [value]="movie.id">
+                {{ movie.title }}
+              </option>
+            </select>
+            <div class="invalid-feedback" *ngIf="formSubmitted && sf['movieId'].errors">
+              Movie is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="showDate">Show Date *</label>
+            <input
+              type="date"
+              id="showDate"
+              class="form-control"
+              formControlName="showDate"
+              [ngClass]="{ 'is-invalid': formSubmitted && sf['showDate'].errors }"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && sf['showDate'].errors">
+              Show date is required
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="showTime">Show Time *</label>
+            <input
+              type="time"
+              id="showTime"
+              class="form-control"
+              formControlName="showTime"
+              [ngClass]="{ 'is-invalid': formSubmitted && sf['showTime'].errors }"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && sf['showTime'].errors">
+              Show time is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="screenName">Screen Name *</label>
+            <input
+              type="text"
+              id="screenName"
+              class="form-control"
+              formControlName="screenName"
+              [ngClass]="{ 'is-invalid': formSubmitted && sf['screenName'].errors }"
+              placeholder="e.g., Audi 1"
+            />
+            <div class="invalid-feedback" *ngIf="formSubmitted && sf['screenName'].errors">
+              Screen name is required
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          {{ loading ? 'Adding Showtime...' : 'Add Showtime' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- View Bookings Tab -->
+    <div *ngIf="activeTab === 'bookings'" class="tab-content">
+      <h3>Recent Bookings</h3>
+
+      <div *ngIf="bookings.length === 0" class="alert alert-info">
+        No bookings found.
+      </div>
+
+      <div *ngIf="bookings.length > 0" class="table-responsive">
+        <table class="table table-dark table-hover">
+          <thead>
+            <tr>
+              <th>Booking Ref</th>
+              <th>Movie</th>
+              <th>Date & Time</th>
+              <th>Seats</th>
+              <th>Amount</th>
+              <th>Booking Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let booking of bookings">
+              <td><strong>{{ booking.bookingReference }}</strong></td>
+              <td>{{ booking.movieName }}</td>
+              <td>{{ booking.showDate }} {{ booking.showTime }}</td>
+              <td>{{ booking.seats }}</td>
+              <td>₹{{ booking.totalAmount }}</td>
+              <td>{{ booking.bookingDate | date: 'short' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

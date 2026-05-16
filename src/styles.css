@@ -1,0 +1,118 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+main {
+  padding: 0 !important;
+  flex: 1;
+}
+
+router-outlet {
+  display: block;
+}
+
+/* Bootstrap Customizations */
+.btn-primary {
+  background: linear-gradient(90deg, #e94560 0%, #ff6b6b 100%);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #ff6b6b 0%, #e94560 100%);
+}
+
+.btn-danger {
+  background: linear-gradient(90deg, #e94560 0%, #ff6b6b 100%);
+  border: none;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(90deg, #ff6b6b 0%, #e94560 100%);
+}
+
+.alert {
+  border-radius: 5px;
+}
+
+.card {
+  background: #0f3460;
+  border: 1px solid #e94560;
+}
+
+.form-control {
+  background: #16213e;
+  border: 1px solid #e94560;
+  color: white;
+}
+
+.form-control:focus {
+  background: #16213e;
+  border-color: #ff6b6b;
+  color: white;
+  box-shadow: 0 0 0 0.2rem rgba(233, 69, 96, 0.25);
+}
+
+.form-label {
+  color: white;
+  font-weight: 600;
+}
+
+.table {
+  background: #0f3460;
+  border: 1px solid #e94560;
+}
+
+.table-dark {
+  background: #0f3460 !important;
+  border: 1px solid #e94560;
+}
+
+.table-dark thead th {
+  border-bottom: 2px solid #e94560;
+  background: #16213e;
+}
+
+.spinner-border {
+  color: #e94560;
+}
+
+/* Utilities */
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+.py-5 {
+  padding: 3rem 0;
+}
+
+.my-4 {
+  margin: 1.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  main {
+    padding: 0 10px !important;
+  }
+}
+

@@ -1,0 +1,42 @@
+<div class="confirmation-container">
+  <div class="confirmation-card">
+    <div class="success-icon">✓</div>
+
+    <h1 class="title">Booking Confirmed!</h1>
+    <p class="subtitle">Your ticket has been successfully booked</p>
+
+    <div class="confirmation-details">
+      <div class="detail-section">
+        <h3>Booking Reference</h3>
+        <div class="reference">{{ bookingReference }}</div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Amount Paid</h3>
+        <div class="amount">₹{{ totalAmount }}</div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Next Steps</h3>
+        <ul class="steps">
+          <li>Your booking confirmation has been sent to your email</li>
+          <li>Please arrive 15 minutes before the showtime</li>
+          <li>Present your booking reference at the ticket counter</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" (click)="printTicket()">
+        🖨️ Print Ticket
+      </button>
+      <button class="btn btn-secondary" (click)="downloadTicket()">
+        ⬇️ Download Ticket
+      </button>
+    </div>
+
+    <button class="btn btn-outline-light btn-lg w-100 mt-4" (click)="goToHome()">
+      Back to Home
+    </button>
+  </div>
+</div>

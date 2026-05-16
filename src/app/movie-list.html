@@ -1,0 +1,31 @@
+<div class="row g-4">
+  <div class="col-12">
+    <h2 class="mb-3">Available Movies</h2>
+  </div>
+
+  <div class="col-12" *ngIf="loading">
+    <div class="alert alert-info">Loading shows...</div>
+  </div>
+
+  <div class="col-12" *ngIf="error">
+    <div class="alert alert-danger">{{ error }}</div>
+  </div>
+
+  <div class="col-sm-6 col-lg-4" *ngFor="let movie of shows">
+    <div class="card movie-card h-100 shadow-sm">
+      <img [src]="movie.image" [alt]="movie.title" class="card-img-top" />
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ movie.title }}</h5>
+        <p class="card-text mb-1"><strong>Language:</strong> {{ movie.language }}</p>
+        <p class="card-text mb-1"><strong>Rating:</strong> {{ movie.rating }} / 5</p>
+        <p class="card-text mb-1"><strong>Showtime:</strong> {{ movie.dateTime }}</p>
+        <p class="card-text mb-3"><strong>Price:</strong> ₹{{ movie.price }}</p>
+        <div class="mt-auto">
+          <a class="btn btn-primary w-100" [routerLink]="['/seat-booking', movie.id]">
+            Book Seats
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

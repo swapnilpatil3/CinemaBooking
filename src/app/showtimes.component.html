@@ -1,0 +1,48 @@
+<div class="showtimes-container">
+  <button class="btn btn-outline-light mb-4" (click)="goBack()">← Back to Movies</button>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-danger" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="error" role="alert">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && movie" class="movie-header">
+    <h1>{{ movie.title }}</h1>
+    <p>{{ movie.genre }} | {{ movie.duration }} | ⭐ {{ movie.rating }}</p>
+  </div>
+
+  <div *ngIf="!loading && showtimes.length === 0" class="alert alert-info">
+    No showtimes available for this movie.
+  </div>
+
+  <div *ngIf="!loading && showtimes.length > 0" class="showtimes-section">
+    <h3 class="text-white mb-4">Select Date & Time</h3>
+
+    <div class="date-tabs">
+      <button
+        *ngFor="let date of uniqueDates | slice:0"
+        class="date-tab"
+        [class.active]="selectedDate === date"
+        (click)="selectedDate = date"
+      >
+        {{ date | date:'MMM dd' }}
+      </button>
+    </div>
+
+    <div class="showtimes-grid" *ngIf="selectedDate">
+      <div
+        *ngFor="let showtime of getShowtimesByDate(selectedDate)"
+        class="showtime-card"
+        (click)="selectShowtime(showtime)"
+      >
+        <div class="showtime-time">{{ showtime.showTime }}</div>
+        <div class="screen-name">{{ showtime.screenName }}</div>
+      </div>
+    </div>
+  </div>
+</div>

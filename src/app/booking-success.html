@@ -1,0 +1,15 @@
+<section class="booking-success py-4">
+  <div class="card shadow-sm text-center">
+    <div class="card-body">
+      <div class="success-icon mb-3">
+        ✅
+      </div>
+      <h2 class="card-title">Booking Confirmed!</h2>
+      <p class="card-text mb-3">
+        Your seats for <strong>{{ movieTitle }}</strong> have been booked successfully.
+      </p>
+      <p class="text-muted" *ngIf="seats">Selected seats: {{ seats }}</p>
+      <button class="btn btn-primary" (click)="backToMovies()">Back to Movies</button>
+    </div>
+  </div>
+</section>

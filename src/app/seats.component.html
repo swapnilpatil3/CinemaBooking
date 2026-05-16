@@ -1,0 +1,123 @@
+<div class="seats-container">
+  <button class="btn btn-outline-light mb-4" (click)="goBack()">← Back to Movies</button>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-danger" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="error" role="alert">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading" class="seats-main">
+    <div class="theater-section">
+      <div class="screen">SCREEN</div>
+
+      <div class="seats-layout">
+        <div class="seats-row" *ngFor="let row of seatRows">
+          <div class="row-label">{{ row }}</div>
+          <div class="row-seats">
+            <button
+              *ngFor="let seat of getSeatsByRow(row)"
+              class="seat"
+              [ngClass]="getSeatClass(seat)"
+              (click)="toggleSeat(seat)"
+              [disabled]="seat.status === 'Sold'"
+              [title]="row + seat.seatNumber + ' - ₹' + seat.price"
+            >
+              {{ seat.seatNumber }}
+            </button>
+          </div>
+          <div class="row-label">{{ row }}</div>
+        </div>
+      </div>
+
+      <div class="seat-legend">
+        <div class="legend-item">
+          <div class="seat seat-available"></div>
+          <span>Available</span>
+        </div>
+        <div class="legend-item">
+          <div class="seat seat-vip"></div>
+          <span>VIP (Gold Class)</span>
+        </div>
+        <div class="legend-item">
+          <div class="seat seat-selected"></div>
+          <span>Selected</span>
+        </div>
+        <div class="legend-item">
+          <div class="seat seat-sold"></div>
+          <span>Sold</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-panel">
+      <div class="panel-header">
+        <h3>Booking Summary</h3>
+      </div>
+
+      <div class="panel-body">
+        <div class="showtime-info" *ngIf="showtime">
+          <div class="info-item">
+            <span class="label">Showtime:</span>
+            <span class="value">{{ showtime.showTime }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Screen:</span>
+            <span class="value">{{ showtime.screenName }}</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="selected-seats">
+          <h5 class="text-white mb-3">Selected Seats ({{ selectedSeats.length }})</h5>
+          <div *ngIf="selectedSeats.length > 0" class="seats-list">
+            <span *ngFor="let seat of selectedSeats" class="seat-badge">
+              {{ seat.rowNumber }}{{ seat.seatNumber }}
+            </span>
+          </div>
+          <div *ngIf="selectedSeats.length === 0" class="no-seats">
+            No seats selected
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="pricing">
+          <div class="price-item">
+            <span>Ticket Count:</span>
+            <span class="value">{{ selectedSeats.length }}</span>
+          </div>
+          <div class="price-item">
+            <span>Subtotal:</span>
+            <span class="value">₹{{ totalAmount }}</span>
+          </div>
+          <div class="price-item total">
+            <span>Total Amount:</span>
+            <span class="value">₹{{ totalAmount }}</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="actions">
+          <button class="btn btn-outline-light w-100 mb-2" (click)="clearSelection()">
+            Clear Selection
+          </button>
+          <button
+            class="btn btn-danger w-100"
+            (click)="confirmBooking()"
+            [disabled]="selectedSeats.length === 0 || bookingLoading"
+          >
+            <span *ngIf="bookingLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            {{ bookingLoading ? 'Processing...' : 'Confirm Booking' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
